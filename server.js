@@ -52,9 +52,25 @@ function leave(ws) {
   clients.delete(ws);
 }
 
+
+const fs = require("fs");
+const path = require("path");
+
 const server = http.createServer((req, res) => {
-  res.writeHead(200, { "Content-Type": "text/plain" });
-  res.end("FROST multiplayer server is running!");
+  const filePath = path.join(__dirname, "index.html");
+
+  fs.readFile(filePath, (err, content) => {
+    if (err) {
+      res.writeHead(500);
+      res.end("Could not load FROST.");
+      return;
+    }
+
+    res.writeHead(200, {
+      "Content-Type": "text/html"
+    });
+    res.end(content);
+  });
 });
 
 const wss = new WebSocketServer({ server });
